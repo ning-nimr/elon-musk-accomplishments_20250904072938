@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elon Musk: A Visionary's Journey</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --section-padding: 60px 0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://time.com/redesign/_next/image/?url=https%3A%2F%2Fapi.time.com%2Fwp-content%2Fuploads%2F2025%2F08%2FElon-Musk.jpg%3Fquality%3D85%26w%3D1200&w=3840&q=75') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        
+        nav {
+            background-color: var(--primary-color);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        nav.scrolled {
+            background-color: rgba(44, 62, 80, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 20px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+        
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        section {
+            padding: var(--section-padding);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            text-align: center;
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 60px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--secondary-color);
+        }
+        
+        .intro {
+            background-color: white;
+        }
+        
+        .intro-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .intro-text {
+            flex: 1;
+        }
+        
+        .intro-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .intro-image img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+        
+        .intro-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .company-section {
+            background-color: #f9f9f9;
+        }
+        
+        .company-section:nth-child(even) {
+            background-color: white;
+        }
+        
+        .company-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .company-text {
+            flex: 1;
+        }
+        
+        .company-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .company-image img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+        
+        .company-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .controversies {
+            background-color: #f9f9f9;
+        }
+        
+        .controversies-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .future {
+            background-color: white;
+            text-align: center;
+        }
+        
+        .conclusion {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+        }
+        
+        .conclusion h2 {
+            color: white;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+        
+        .citation {
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 10px;
+        }
+        
+        @media screen and (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                position: absolute;
+                right: 0;
+                top: 70px;
+                background-color: var(--primary-color);
+                flex-direction: column;
+                width: 100%;
+                transform: translateX(100%);
+                transition: transform 0.5s ease-in;
+                z-index: 1;
+            }
+            
+            .nav-links.active {
+                transform: translateX(0%);
+            }
+            
+            .nav-links li {
+                margin: 0;
+                padding: 15px 0;
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .intro-content, .company-content {
+                flex-direction: column;
+            }
+            
+            .intro-image, .company-image {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Elon Musk</a>
+            <ul class="nav-links">
+                <li><a href="#intro">Introduction</a></li>
+                <li><a href="#early-life">Early Life</a></li>
+                <li><a href="#spacex">SpaceX</a></li>
+                <li><a href="#tesla">Tesla</a></li>
+                <li><a href="#neuralink">Neuralink</a></li>
+                <li><a href="#boring">Boring Company</a></li>
+                <li><a href="#controversies">Controversies</a></li>
+            </ul>
+            <div class="hamburger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Elon Musk: A Visionary's Journey and Accomplishments</h1>
+        <p>Entrepreneur, Innovator, and Futurist</p>
+        <a href="#intro" class="btn">Explore His Journey</a>
+    </header>
+
+    <section id="intro" class="intro">
+        <div class="container">
+            <h2 class="section-title">Who is Elon Musk?</h2>
+            <div class="intro-content">
+                <div class="intro-text">
+                    <p>Elon Musk, born on June 28, 1971, in Pretoria, South Africa, is a prominent entrepreneur and innovator known for his leadership roles in several high-profile technology companies. He holds citizenship in South Africa, Canada, and the United States.</p>
+                    <p>As of 2025, Musk is considered the world's richest person, with a net worth estimated at $393 billion. His vision extends beyond wealth accumulation—he aims to reduce global warming through sustainable energy and establish human civilization on Mars to ensure the long-term survival of humanity.</p>
+                    <p>Musk's mother, Maye Musk, is a Canadian-born model and dietitian, while his father, Errol Musk, is a South African electromechanical engineer. He attended Waterkloof House Preparatory School and Pretoria Boys High School before moving to Canada in 1989 to attend Queen's University.</p>
+                </div>
+                <div class="intro-image">
+                    <img src="https://media.cnn.com/api/v1/images/stellar/prod/c-2025-01-29t200958z-751044450-rc2qdca4cgkl-rtrmadp-3-tesla-results.jpg?c=16x9&q=h_833,w_1480,c_fill" alt="Elon Musk" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="early-life" class="company-section">
+        <div class="container">
+            <h2 class="section-title">Early Life and Ventures</h2>
+            <div class="company-content">
+                <div class="company-text">
+                    <h3>Education and First Steps</h3>
+                    <p>After two years at Queen's University, Musk transferred to the University of Pennsylvania in the United States, where he earned bachelor's degrees in physics and economics in 1997. He briefly enrolled in a physics graduate program at Stanford University but left after a few days to pursue entrepreneurial ventures.</p>
+                    
+                    <h3>Zip2 Corporation (1996)</h3>
+                    <p>In 1995, Musk co-founded Zip2, a company that provided online city guides for newspapers. Compaq acquired Zip2 in 1999 for $307 million, earning Musk $22 million for his share.</p>
+                    
+                    <h3>X.com and PayPal (1999)</h3>
+                    <p>Musk founded X.com, an online payment company, which later merged with Confinity to form PayPal. In 2002, eBay acquired PayPal for $1.5 billion in stock, providing Musk with the capital to pursue his more ambitious ventures.</p>
+                </div>
+                <div class="company-image">
+                    <img src="https://media.wired.com/photos/5b91c334a3c1764356d9d226/3:2/w_2560%2Cc_limit/ElonMusk-506802672.jpg" alt="Young Elon Musk" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="spacex" class="company-section">
+        <div class="container">
+            <h2 class="section-title">SpaceX: Revolutionizing Space Exploration</h2>
+            <div class="company-content">
+                <div class="company-text">
+                    <p>In 2002, Musk founded SpaceX (Space Exploration Technologies Corp.) with the goal of reducing space transportation costs and enabling the colonization of Mars. As CEO and chief engineer, he has overseen the development of the Falcon and Starship rockets, as well as the Starlink satellite constellation.</p>
+                    
+                    <h3>Key Achievements:</h3>
+                    <ul>
+                        <li>2008: Falcon 1 became the first privately funded, liquid-fueled rocket to reach orbit</li>
+                        <li>2010: Dragon spacecraft became the first privately developed spacecraft to orbit Earth and return safely</li>
+                        <li>2012: First private company to send a spacecraft (Dragon) to the International Space Station</li>
+                        <li>2015: First successful landing of an orbital-class rocket's first stage</li>
+                        <li>2018: Launched Falcon Heavy, the most powerful operational rocket at the time</li>
+                        <li>2020: First private company to send humans into orbit (Crew Dragon Demo-2)</li>
+                        <li>2024: Successfully conducted the third test flight of Starship, reaching orbital velocity</li>
+                    </ul>
+                    
+                    <p>In 2025, SpaceX's valuation soared to $350 billion, reflecting its dominant position in the commercial space sector. Musk projects SpaceX revenue of about $15.5 billion in 2025.</p>
+                </div>
+                <div class="company-image">
+                    <img src="https://media.wired.com/photos/5cafda73ca6a463427745921/3:2/w_2560%2Cc_limit/falconheavy.jpg" alt="SpaceX Falcon Heavy Rocket" loading="lazy">
+                </div>
+            </div>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://cdn.mos.cms.futurecdn.net/bAfJ6cay9Sr7qNmfxhvYvP.jpg" alt="SpaceX Starship" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://qz.com/cdn-cgi/image/width=1920,quality=85,format=auto/https://assets.qz.com/media/93f6978a09d5b528d0415f5b790d7608.jpg" alt="SpaceX Rocket Landing" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://cdn.mos.cms.futurecdn.net/CxTPjTcrFajS9asGNraSmK.jpg" alt="SpaceX Launch" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tesla" class="company-section">
+        <div class="container">
+            <h2 class="section-title">Tesla: Accelerating the World's Transition to Sustainable Energy</h2>
+            <div class="company-content">
+                <div class="company-text">
+                    <p>Musk joined Tesla Motors (now Tesla, Inc.) in 2004 as an early investor and became its CEO and product architect in 2008. Under his leadership, Tesla has become a leader in electric vehicles and renewable energy solutions.</p>
+                    
+                    <h3>Key Innovations:</h3>
+                    <ul>
+                        <li>Electric Vehicles: Tesla has revolutionized the automotive industry with models such as the Model S, Model 3, Model X, Model Y, and Cybertruck</li>
+                        <li>Giga Presses: Massive casting machines that produce large, single-piece underbodies, reducing production time and costs</li>
+                        <li>Energy Solutions: Solar panels, Solar Roof, and energy storage products like Powerwall, Powerpack, and Megapack</li>
+                        <li>Autonomous Driving: Development of Full Self-Driving (FSD) technology using AI and cameras</li>
+                        <li>Dojo Supercomputers: Revolutionary AI training systems for autonomous driving</li>
+                    </ul>
+                    
+                    <p>Looking ahead, Elon Musk has projected that 80% of Tesla's future value will stem from its Optimus humanoid robots, signifying a major strategic shift from electric vehicles to AI and robotics.</p>
+                </div>
+                <div class="company-image">
+                    <img src="https://media.wired.com/photos/5a0e6fe27d6fd0312d8bba41/master/w_1600%2Cc_limit/Roadster_Hero.jpg" alt="Tesla Roadster" loading="lazy">
+                </div>
+            </div>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://hips.hearstapps.com/hmg-prod/images/2026-tesla-model-y-long-range-awd-121-688bc237a2711.jpg?crop=0.615xw:0.519xh;0.0865xw,0.365xh&resize=1200:*" alt="Tesla Model Y" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.topgear.com/sites/default/files/2025/01/Model-Y-2-driving-front-2.jpg" alt="Tesla Model Y Front" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.motortrend.com/files/67b6571b66bfb80008473954/1-2025-tesla-model-3-front-view.jpg" alt="Tesla Model 3" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="neuralink" class="company-section">
+        <div class="container">
+            <h2 class="section-title">Neuralink: Merging Brains with AI</h2>
+            <div class="company-content">
+                <div class="company-text">
+                    <p>In 2016, Musk co-founded Neuralink, a neurotechnology company focused on developing brain-computer interfaces to treat neurological conditions and potentially enhance human cognitive abilities.</p>
+                    
+                    <h3>Recent Progress:</h3>
+                    <ul>
+                        <li>January 2024: First human implantation of a BCI device in Noland Arbaugh, a 29-year-old quadriplegic</li>
+                        <li>August 2024: Second patient, Alex, received the Neuralink implant and used it to design 3D objects</li>
+                        <li>September 2024: Blindsight device received the FDA's Breakthrough Device Designation</li>
+                        <li>June 2025: Secured $650 million in Series E funding, valuing the company at approximately $9 billion</li>
+                    </ul>
+                    
+                    <p>Neuralink aims to generate at least $1 billion in annual revenue by 2031, with plans to implant its neural chips in 20,000 people annually and operate five large clinics within six years.</p>
+                </div>
+                <div class="company-image">
+                    <img src="https://www.popsci.com/wp-content/uploads/2024/08/Neuralink-Device.png?quality=85" alt="Neuralink Device" loading="lazy">
+                </div>
+            </div>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://www.popsci.com/wp-content/uploads/2024/05/NeuralinkDevice.png?quality=85&w=2000" alt="Neuralink Implant" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://media.wired.com/photos/65fb4d4531f35d3701ae452c/3:2/w_2560%2Cc_limit/Neuralink-Update-Science.jpg" alt="Neuralink Human Trial" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.prismic.io/contrary-research/ZtsrgBoQrfVKlzOQ_image-13-.png?auto=format%2Ccompress&fit=max&w=3840" alt="Neuralink Technology" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="boring" class="company-section">
+        <div class="container">
+            <h2 class="section-title">The Boring Company: Solving Urban Congestion</h2>
+            <div class="company-content">
+                <div class="company-text">
+                    <p>Musk founded The Boring Company in 2017 to address urban traffic congestion through the construction of underground transportation tunnels.</p>
+                    
+                    <h3>Completed Projects:</h3>
+                    <ul>
+                        <li>Las Vegas Convention Center (LVCC) Loop: Operational since June 2021</li>
+                        <li>Resorts World Connector: Opened in 2022</li>
+                        <li>Westgate Connector: Completed in 2024</li>
+                        <li>Encore Connector: Completed in 2025</li>
+                        <li>Cybertunnel: Constructed at Tesla's Gigafactory in Austin, Texas</li>
+                    </ul>
+                    
+                    <h3>Projects in Progress:</h3>
+                    <ul>
+                        <li>Vegas Loop Expansion: Plans to extend to 68 miles and 104 stations</li>
+                        <li>Music City Loop (Nashville): Proposed 10-mile tunnel connecting downtown Nashville to the airport</li>
+                        <li>Dubai Loop: 17-kilometer underground transport network featuring 11 stations</li>
+                    </ul>
+                </div>
+                <div class="company-image">
+                    <img src="https://platform.theverge.com/wp-content/uploads/sites/2/chorus/asset/file/13637542/Boring_tunnel__2.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400" alt="Boring Company Tunnel" loading="lazy">
+                </div>
+            </div>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://images.squarespace-cdn.com/content/v1/6063b0835f68896079d7d643/19aaa2f6-e345-4792-b122-bca90dc1ecb9/cybertunnel.jpg" alt="Boring Company Cybertunnel" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://cdn.arstechnica.net/wp-content/uploads/2023/08/GettyImages-1311708478-2-scaled.jpg" alt="Las Vegas Loop" loading="lazy">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.axios.com/bs4G_XiWK7ObmguSv4n5yfjsLkA=/0x345:5100x3214/1920x1080/2025/07/28/1753741203934.jpg" alt="Music City Loop" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="controversies" class="controversies">
+        <div class="container">
+            <h2 class="section-title">Criticisms and Controversies</h2>
+            <div class="controversies-content">
+                <h3>Legal Disputes and Regulatory Challenges</h3>
+                <p>Musk has faced numerous legal challenges, including disputes with the SEC over his Twitter acquisition, arbitration fees with former employees, and lawsuits related to Tesla crashes involving Autopilot features.</p>
+                
+                <h3>Political Activities and Allegations of Extremism</h3>
+                <p>In January 2025, during a rally celebrating U.S. President Donald Trump's second inauguration, Musk made a gesture interpreted by many as a Nazi or fascist Roman salute. He has also endorsed far-right political parties, including Germany's Alternative für Deutschland (AfD).</p>
+                
+                <h3>Labor Relations and Unionization</h3>
+                <p>Musk has expressed negative views on trade unions and has clashed with workers at companies he owns. As of 2025, the National Labor Relations Board had 24 open investigations into Musk's companies, including alleged surveillance of Twitter employees and interference with union organizing at Tesla.</p>
+                
+                <h3>International Relations</h3>
+                <p>In September 2023, Musk was criticized for preventing Ukraine's military from accessing his Starlink satellite network, which affected Ukraine's plans for a secret attack on Russia's Black Sea Fleet.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="future" class="future">
+        <div class="container">
+            <h2 class="section-title">The Future According to Elon Musk</h2>
+            <p>Musk's vision for the future encompasses several ambitious goals:</p>
+            <ul>
+                <li>Making life multi-planetary by establishing a self-sustaining city on Mars</li>
+                <li>Accelerating the world's transition to sustainable energy through electric vehicles and renewable energy solutions</li>
+                <li>Developing artificial general intelligence that is safe and beneficial to humanity</li>
+                <li>Creating brain-computer interfaces that can treat neurological conditions and eventually enhance human capabilities</li>
+                <li>Revolutionizing transportation with underground tunnels and potentially hyperloop technology</li>
+            </ul>
+            <p>While his timeline predictions have often been optimistic, Musk's companies continue to push the boundaries of what's possible in their respective fields.</p>
+        </div>
+    </section>
+
+    <section class="conclusion">
+        <div class="container">
+            <h2 class="section-title">The Impact of Elon Musk</h2>
+            <p>Elon Musk's impact on multiple industries is undeniable. From revolutionizing the electric vehicle market to making space exploration more accessible, his ventures have pushed technological boundaries and challenged established norms.</p>
+            <p>Despite controversies and criticisms, Musk's vision and determination have inspired a new generation of entrepreneurs and innovators. His companies continue to drive advancements in space exploration, sustainable energy, transportation, and neurotechnology.</p>
+            <p>As we look to the future, Musk's influence on technology and innovation will likely continue to shape our world for decades to come.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Elon Musk: A Visionary's Journey</p>
+            <p class="citation">Information sourced from various reputable publications and websites.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    const navHeight = document.querySelector('nav').offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                    
+                    window.scroll
